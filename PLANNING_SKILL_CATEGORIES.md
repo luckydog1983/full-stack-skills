@@ -210,6 +210,7 @@ Marketplace (full-stack-skills)
 - `mermaid` - Mermaid 图表绘制（已存在）
 - `drawio-flowchart` - Draw.io 流程图绘制指南
 - `processon-mindmap` - ProcessOn 思维导图指南
+- `processon-diagram-generator` - ProcessOn 智能图表生成（流程图、架构图、时序图等）
 
 ---
 
@@ -346,7 +347,7 @@ Marketplace (full-stack-skills)
       "name": "documentation-skills",
       "description": "文档技能集合：文档生成、文档处理、图表绘制",
       "skills": [
-        "./skills/full-stack-doc",
+        "./skills/document-skills/full-stack-doc",
         "./skills/docx",
         "./skills/mermaid"
       ]

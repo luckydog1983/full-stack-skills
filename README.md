@@ -1,640 +1,344 @@
 <div align="center">
 
-# Full Stack Skills（Alpha）
+# Full Stack Skills
 
-**基于 Agent Skills 规范的全栈技能集合**
+**788 个 Agent Skills。51 个技能包。一个统一生态。**
 
-![Version](https://img.shields.io/badge/Version-0.0.1-red)
-![License](https://img.shields.io/badge/License-Apache%202.0-green)
-![Skills](https://img.shields.io/badge/Skills-171-orange)
-![Plugins](https://img.shields.io/badge/Plugins-12-brightgreen)
+*前端 · 后端 · 移动端 · DevOps · AI 设计工具 — 生产级品质，独立安装。*
+
+[![Stars](https://img.shields.io/github/stars/partme-ai/full-stack-skills?style=social)](https://github.com/partme-ai/full-stack-skills)
+[![License](https://img.shields.io/badge/License-Apache%202.0-green)](LICENSE)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Compatible-purple)](https://agentskills.io)
+
+[English](./README.en.md)
+
+[简介](#简介) ·
+[生态](#生态) ·
+[安装](#安装) ·
+[技能目录](#技能目录) ·
+[架构](#架构) ·
+[Claude Code 用户](#claude-code-用户) ·
+[贡献](#贡献指南)
 
 </div>
 
-## 📖 简介
+---
 
-**Full-Stack-Skills（Alpha）** 是一个开源的 Agent Skills 集合，严格遵循 Agent Skills 规范，提供 **171 个技能集合**，按**技能种类**组织为 **12 个插件类别**，覆盖软件开发全生命周期。在 AI 时代，它赋能全栈独立开发者，通过 AI 助手掌握专业技能，实现**"一个人 = 一个公司"**的愿景，让独立开发者能够独立完成从产品设计、开发、测试到部署运维的全流程工作。
+## 简介
 
-> **⚠️ 注意：** 当前项目处于 Alpha 阶段，尚未经过严格测试，还在自测中。欢迎反馈问题和建议。
+> 统计日期：2026-10-06。按目录内各包 GitHub `main` 的 `skills/*/SKILL.md` 计数，共 51 个包、788 个技能条目（不按同名技能去重）。社区推荐不计入总数；`skills-toolchain`、`teaching-skills`、`social-skills` 延续原有目录范围，暂不收录。详见[来源快照](docs/catalog-inventory.json)与[技能索引](SKILLS_INDEX.md)。
 
-> **说明：** 本仓库合并了 Anthropic 的示例技能和 Agent Skills 的技能集合，提供各种实用的 AI 技能，可以在 Claude Code、Claude.ai 和 API 中使用。关于 Agent Skills 标准，请参见 [agentskills.io](http://agentskills.io)。
+**Full Stack Skills** 是面向 AI 编码智能体的最全面 Agent Skills 集合的导航站。原为 460+ stars 的 monorepo，现已拆分为 [full-stack-skills](https://github.com/full-stack-skills) GitHub 组织下的 **51 个可独立安装的包**。
 
-## 什么是 Skills？
+每个包提供专业知识、工作流和参考资料，AI 智能体按需加载 — 保持上下文占用最小化，同时在需要时提供深度领域专业知识。
 
-Skills 是由说明、脚本和资源组成的文件夹，Claude 会按需动态加载它们，以提升在特定任务上的表现。Skills 用于以可复用的方式教会 Claude 完成具体工作，例如：按你公司的品牌规范创建文档、用你组织的既定流程分析数据，或自动化个人任务。
+> **迁移完成（2026 年 6 月）**：当前 788 个技能均位于独立仓库。本仓库现在是目录和导航站。所有现有 stars 和历史记录均保留在此。
 
-### 更多信息
+### 我们要解决的问题
 
-- [什么是技能？](https://support.claude.com/en/articles/12512176-what-are-skills)
-- [在 Claude 中使用技能](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
-- [如何创建自定义技能](https://support.claude.com/en/articles/12512198-creating-custom-skills)
-- [用 Agent Skills 为现实世界装备智能体](https://anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
-- [Agent Skills 规范](https://agentskills.io/)
+| 缺口 | 问题 | 解决方案 |
+|------|------|----------|
+| **上下文溢出** | 一次加载所有技能会超过 token 限制 | 通过 `npx skills add` 按包按需加载 |
+| **领域专业知识** | 通用 AI 缺乏深度框架知识 | 跨 15 个领域的 788 个专业技能 |
+| **可发现性** | 技能分散在各个仓库，难以查找 | 本目录 — 一个 README，所有包链接 |
+| **版本锁定** | monorepo 强制协调发布 | 每个包独立版本管理和发布 |
 
-### 各平台 Agent Skills 文档
+---
 
-- Antigravity Agent Skills: https://antigravity.google/docs/skills
-- Claude Agent Skills: https://code.claude.com/docs/en/skills
-- Cursor Agent Skills: https://cursor.com/cn/docs/context/skills
-- Codex Agent Skills: https://developers.openai.com/codex/skills
-- Codex Agent Skills (Create Skill): https://developers.openai.com/codex/skills/create-skill
-- Codebuddy Agent Skills: https://www.codebuddy.ai/docs/zh/ide/Features/Skills
-- Qoder Agent Skills: https://docs.qoder.com/extensions/skills
-- Trae Agent Skills: https://docs.trae.ai/ide/skills?_lang=en
+## 生态
 
-## 关于本仓库
+<!-- ecosystem-navigation:start -->
 
-**full-stack-skills** 是一个面向**期望成为全栈技能人才的群体**的开源技能集合，严格遵循 [Agent Skills 规范](https://agentskills.io/)，按**技能种类**组织技能库，而非按岗位划分。
+| 方向 | 适用任务 | 目录与安装 | 组织 |
+| --- | --- | --- | --- |
+| Full Stack Skills | 软件开发、架构设计、测试与运维 | [PartMe.AI / full-stack-skills](https://github.com/partme-ai/full-stack-skills) | [full-stack-skills](https://github.com/full-stack-skills) |
+| Full AIGC Skills | 图像、视频、音频等内容创作 | [PartMe.AI / full-aigc-skills](https://github.com/partme-ai/full-aigc-skills) | [full-aigc-skills](https://github.com/full-aigc-skills) |
+| Full Stack Plugins | 研发与运维的工具集成和工作流 | [PartMe.AI / full-stack-plugins](https://github.com/partme-ai/full-stack-plugins) | [full-stack-plugins](https://github.com/full-stack-plugins) |
+| Full AIGC Plugins | 内容制作的工具集成和生成工作流 | [PartMe.AI / full-aigc-plugins](https://github.com/partme-ai/full-aigc-plugins) | [full-aigc-plugins](https://github.com/full-aigc-plugins) |
 
-### ✨ 核心特性
+<!-- ecosystem-navigation:end -->
 
-#### 1. 开源免费
-- **Apache 2.0 许可证**：所有技能采用 Apache 2.0 许可证，完全开源
-- **规范标准**：严格遵循 Agent Skills 规范，确保技能质量和兼容性
-- **持续更新**：社区驱动，持续添加新技能和改进现有技能
+### 相关资源
 
-#### 2. 全栈覆盖
-- **171 个技能集合**：覆盖前端、后端、移动端、数据库、测试、DevOps、云平台、设计等全栈开发领域
-- **12 个插件类别**：按技能种类组织，而非按岗位划分，便于灵活组合使用
-- **跨平台支持**：支持 Claude Code、Claude.ai、Claude API 及其他 AI 平台
-
-#### 3. AI 赋能
-- **智能识别**：Claude 会根据技能描述自动判断何时使用该技能
-- **即插即用**：安装插件后，只需提到技能名称即可使用
-- **专业指导**：每个技能都包含详细的官方文档链接和使用示例
-
-#### 4. 灵活组织
-- **按技能种类组织**：12 个插件类别，可按需安装
-- **独立技能**：每个技能自包含，可单独使用
-- **跨平台适配**：提供适配器工具，支持多种 AI 平台
-
-### 技能组织方式
-
-本仓库的技能按**技能种类**分为 12 个插件类别：
-
-- **开发类**：前端开发（Vue、React、Angular）、后端开发（Spring、Node.js、Python、Go）、移动端开发（UniApp、React Native、Flutter）、开发工具
-- **设计类**：UI设计工具、AI设计工具、原型工具
-- **文档类**：文档生成、文档处理、图表绘制（Mermaid、PlantUML）
-- **架构类**：DDD、微服务、事件驱动、六边形架构、整洁架构、COLA
-- **测试类**：单元测试、集成测试、E2E测试、移动端测试
-- **运维类**：CI/CD、容器化、IaC
-- **数据库类**：关系型数据库、NoSQL数据库、数据库工具
-- **云平台类**：AWS、Azure、阿里云、腾讯云、华为云
-- **其他**：社交协作、教学教育、工具技能
+| 资源 | 链接 |
+|------|------|
+| **Agent Skills 规范** | [agentskills.io](https://agentskills.io) |
+| **Skills CLI** | [github.com/vercel-labs/skills](https://github.com/vercel-labs/skills) |
+| **Skills 目录** | [skills.sh](https://skills.sh) |
+| **PartMe.AI** | [github.com/partme-ai](https://github.com/partme-ai) |
+| **Addy Osmani's Agent Skills** | [github.com/addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |
+| **Browserbase Skills** | [github.com/browserbase/skills](https://github.com/browserbase/skills) |
+| **Google Skills** | [github.com/google/skills](https://github.com/google/skills) |
 
-每个技能都自包含在单独的文件夹中，并包含一个 `SKILL.md` 文件，里面有 Claude 使用的说明和元数据。你可以浏览这些技能来获取灵感，或理解不同的模式与实现方式。
+---
 
-### 技能生态与主文档入口
+## 安装
 
-本仓库提供全链路**阶段→技能**权威映射与**基础技能**（文档、DDD/架构、测试、部署、nvm 等）。关联技能库：t2ui-skills、stitch-skills、pencil-skills、tauri-skills。阶段与技能映射见 [docs/pipeline-stage-to-skills.md](docs/pipeline-stage-to-skills.md)，生态总览见 [docs/skills-ecosystem.md](docs/skills-ecosystem.md)。
+先在项目目录打开终端，确认已安装 Node.js / npm。本仓库是导航目录；请从下方独立技能包仓库安装，CLI 会交互选择技能和宿主。
 
-本仓库中的许多技能是开源的（Apache 2.0）。我们还在 [`skills/docx`](skills/docx)、[`skills/pdf`](skills/pdf)、[`skills/pptx`](skills/pptx) 和 [`skills/xlsx`](skills/xlsx) 子目录中包含了用于支撑 [Claude 文档能力](https://www.anthropic.com/news/create-files) 的文档创建与编辑技能。这些技能是"可查看源码"的（source-available），但并非开源；我们希望将其作为更复杂技能的参考示例，因为它们已在生产级 AI 应用中实际使用。
-
-### 🎯 核心设计理念
-
-#### **技能标准化**
-- **Agent Skills 规范**：严格遵循 [Agent Skills 规范](https://agentskills.io/)，确保技能质量和兼容性
-- **统一格式**：所有技能采用统一的 Markdown 格式和 YAML Frontmatter 元数据
-- **渐进式披露**：通过 `SKILL.md`、`examples/`、`templates/`、`api/` 等目录实现渐进式信息披露
-
-#### **按技能种类组织**
-- **灵活组合**：按技能种类而非岗位划分，便于灵活组合使用
-- **独立技能**：每个技能自包含，可单独使用
-- **插件化**：12 个插件类别，可按需安装
-
-#### **全栈覆盖**
-- **171 个技能**：覆盖前端、后端、移动端、数据库、测试、DevOps、云平台、设计等全栈开发领域
-- **跨平台支持**：支持 Claude Code、Claude.ai、Claude API 及其他 AI 平台
-- **持续更新**：社区驱动，持续添加新技能和改进现有技能
-
-#### **AI 赋能**
-- **智能识别**：Claude 会根据技能描述自动判断何时使用该技能
-- **即插即用**：安装插件后，只需提到技能名称即可使用
-- **专业指导**：每个技能都包含详细的官方文档链接和使用示例
-
-### 📦 项目定位
-
-**Full-Stack-Skills** 是面向**期望成为全栈技能人才的群体**的开源技能市场，旨在：
-
-- **统一技能库**：为全栈开发者提供统一的技能集合，降低学习成本
-- **规范标准**：严格遵循 Agent Skills 规范，确保技能质量和兼容性
-- **灵活组合**：按技能种类组织，可根据需求灵活组合使用
-- **技术栈统一**：覆盖主流技术栈，统一技能格式和文档结构
-
-### 🏗️ 项目架构
-
-**Full-Stack-Skills 技能组织结构**：
-
-```
-full-stack-skills/
-├── .claude-plugin/
-│   └── marketplace.json          # 插件市场配置
-├── skills/                       # 技能目录
-│   ├── vue2/                     # 单个技能目录
-│   │   ├── SKILL.md              # 技能主文档
-│   │   ├── examples/             # 示例文件
-│   │   ├── templates/            # 模板文件
-│   │   ├── api/                  # API 参考
-│   │   └── LICENSE.txt           # 许可证
-│   ├── vue3/
-│   ├── react/
-│   └── ...                       # 171 个技能
-├── adapters/                     # 跨平台适配器
-│   ├── cursor/                   # Cursor 适配器
-│   ├── trae/                     # Trae 适配器
-│   └── ...
-├── ROLE_DEFINITIONS.md           # 角色定义
-├── AGENTS_PROMPT.md              # 智能体提示词
-└── README.md                     # 项目说明
-```
-
-**插件类别组织**：
-
-| 插件类别 | 技能数量 | 说明 |
-|---|---|---|
-| development-skills | 76 | 全栈开发技能集合 |
-| development-skills-utils | 12 | 开发工具技能集合 |
-| design-skills | 16 | 设计技能集合 |
-| document-skills | 10 | 文档处理技能集合 |
-| architecture-skills | 7 | 架构技能集合 |
-| testing-skills | 9 | 测试技能集合 |
-| devops-skills | 9 | 运维技能集合 |
-| database-skills | 8 | 数据库技能集合 |
-| cloud-skills | 16 | 云平台技能集合 |
-| markdown-skills | 1 | Markdown 技能集合 |
-| social-skills | 2 | 社交技能集合 |
-| teaching-skills | 3 | 教学技能集合 |
-| utility-skills | 1 | 工具技能集合 |
-
-### 免责声明
-
-**这些技能仅用于演示与教育用途。** 虽然其中部分能力可能在 Claude 中可用，但你从 Claude 获得的实现与行为可能与这些技能所展示的不同。这些技能旨在展示模式与可能性。在依赖它们处理关键任务之前，请务必在你自己的环境中充分测试。
-
-## 📖 快速开始
-
-### 前置要求
-
-- **Claude Code** 或 **Claude.ai**（付费套餐）或 **Claude API**
-- **Git**（用于克隆仓库，可选）
-- **Python 3.7+**（用于跨平台适配器，可选）
-
-### 在 Claude Code 中使用
-
-#### 1. 注册 Marketplace
-
-在 Claude Code 中运行以下命令，将本仓库注册为 Claude Code 的插件市场：
-
-```
-/plugin marketplace add https://github.com/partme-ai/full-stack-skills.git
-```
-
-![add_marketplace.png](./media/add_marketplace.png)
-
-安装成功！
-
-![add_marketplace_success.png](media/add_marketplace_success.png)
-
-或者使用简写形式：
-
-```
-/plugin marketplace add partme-ai/full-stack-skills
-# 删除插件
-/plugin marketplace remove full-stack-skills
-```
-
-#### 2. 安装插件
-
-安装插件有两种方式：
-
-**方式一：通过界面安装**
-
-1. 选择 `Browse and install plugins`
-2. 选择 `full-stack-skills`
-3. 选择要安装的插件（见下方可用插件列表）
-4. 选择 `Install now`
-
-**方式二：通过命令安装**
-
-直接使用命令安装插件：
-
-```
-# 按技能种类安装（12个插件类别）
-/plugin install development-skills@full-stack-skills
-/plugin install development-skills-utils@full-stack-skills
-/plugin install design-skills@full-stack-skills
-/plugin install document-skills@full-stack-skills
-/plugin install architecture-skills@full-stack-skills
-/plugin install testing-skills@full-stack-skills
-/plugin install devops-skills@full-stack-skills
-/plugin install database-skills@full-stack-skills
-/plugin install cloud-skills@full-stack-skills
-/plugin install social-skills@full-stack-skills
-/plugin install teaching-skills@full-stack-skills
-/plugin install utility-skills@full-stack-skills
-```
-
-![install-development-skills-frontend.png](media/install-development-skills-frontend.png)
-
-#### 3. 使用技能
-
-安装插件后，您只需提到该技能即可使用。Claude 会根据技能描述自动判断何时使用该技能。
-
-### 在 Claude.ai 中使用
-
-这些示例技能在 Claude.ai 的付费套餐中已默认可用。
-
-如需使用本仓库中的任意技能或上传自定义技能，请参考 [在 Claude 中使用技能](https://support.claude.com/en/articles/12512180-using-skills-in-claude#h_a4222fa77b) 的说明。
-
-### 在 Claude API 中使用
-
-你可以通过 Claude API 使用 Anthropic 预置的技能并上传自定义技能。详情参见 [Skills API Quickstart](https://docs.claude.com/en/api/skills-guide#creating-a-skill)。
-
-### 在其他平台使用
-
-这些 skills 也可以在其他 AI 平台使用，如 Cursor、Trae、Qoder、CodeBuddy 等。
-
-**详细说明：**
-- [跨平台使用指南](PLATFORM_GUIDE.md) - 完整的平台适配说明
-- [平台适配器工具](adapters/README.md) - 自动转换工具和示例
-- [适配器示例](adapters/EXAMPLES.md) - 转换后的示例文件
-
-**快速转换：**
 ```bash
-cd adapters
-python convert_all.py ../skills ../adapters-output
+# 先查看包内技能，不安装
+npx skills add full-stack-skills/vue-skills --list
+
+# 为当前项目的 Codex 安装一个技能
+npx skills add full-stack-skills/vue-skills --skill vue3 --agent codex
+
+# 如需用户级安装，再加 --global；不加则按项目安装
+# npx skills add full-stack-skills/vue-skills --skill vue3 --agent codex --global
 ```
 
-## 📝 核心功能
+安装后可用 `npx skills list` 查看已安装技能。更多说明见[快速开始](QUICKSTART.md)、[宿主兼容性](PLATFORM_GUIDE.md)和 [Skills CLI 官方文档](https://github.com/vercel-labs/skills)。
 
-### 1. 技能管理
-- **技能分类**：按技能种类组织为 12 个插件类别
-- **技能搜索**：通过技能名称快速查找所需技能
-- **技能安装**：支持按插件类别批量安装或单独安装技能
+一条命令安装任意技能包：
 
-### 2. 跨平台支持
-- **Claude Code**：原生支持，通过插件市场安装
-- **Claude.ai**：支持上传自定义技能
-- **Claude API**：通过 API 使用技能
-- **其他平台**：提供适配器工具，支持 Cursor、Trae、Qoder、CodeBuddy、Windsurf 等
+```bash
+npx skills add full-stack-skills/vue-skills      # Vue.js 生态（7 个技能）
+npx skills add full-stack-skills/tauri-skills     # Tauri 桌面/移动（52 个技能）
+npx skills add full-stack-skills/t2ui-skills      # t2ui AI 设计工具（97 个技能）
+npx skills add full-stack-skills/codeguard-skills # 代码质量与安全治理（68 个技能）
+npx skills add full-stack-skills/codereview-skills # 语义审查增强工作流（5 个技能）
+```
 
-### 3. 技能创建
-- **规范指导**：提供技能创建规范和最佳实践
-- **模板支持**：提供技能模板，快速创建新技能
-- **文档生成**：自动生成技能文档结构
+或安装包中的特定技能：
 
-### 4. 文档处理
-- **办公文档**：支持 Word、PowerPoint、Excel、PDF 等文档处理
-- **图表绘制**：支持 Mermaid、PlantUML、Draw.io 等图表绘制
-- **文档协作**：支持多人协作编辑
-
-### 5. 开发工具
-- **代码生成**：支持代码生成和模板化
-- **项目构建**：支持 DDD 项目构建（单体单模块、单体多模块、微服务）
-- **文档生成**：支持全栈文档生成（14种文档模板）
-
-## 可用插件和技能
-
-本仓库的技能按**技能种类**分为 **12 个插件类别**，共包含 **171 个技能**。
+```bash
+npx skills add full-stack-skills/vue-skills --skill vue3
+```
 
 ---
 
-### 📦 development-skills（全栈开发技能集合）
+## 技能目录
 
-**安装命令：** `/plugin install development-skills@full-stack-skills`
+### 🌟 推荐技能包
 
-**技能数量：** 76 个技能
+| 包 | ⭐ Stars | 技能数 | 安装 |
+|---|:------:|:------:|------|
+| [baoyu-skills](https://github.com/JimLiu/baoyu-skills) | 21.4k | 21 | `npx skills add JimLiu/baoyu-skills` |
 
-**描述：** 全栈开发技能集合，覆盖前端、后端、移动端、桌面应用全平台开发。帮助 AI 助手掌握全栈开发技能。
+### AI 设计工具 — MCP（170 个技能）
 
-#### 前端框架与构建工具
-- **框架：** `vue2`、`vue3`、`react`、`react-hooks`、`nextjs`、`angular`、`svelte`
-- **构建工具：** `vite`、`webpack`、`rollup`、`parcel`、`rspack`
-- **状态管理：** `vue-router`、`vue-router-v3`、`vue-router-v4`、`pinia`、`vuex`、`vuex-vue2`、`redux`
-- **样式工具：** `dart-sass`
+| 包 | 技能数 | 安装 |
+|---|--------|------|
+| [stitch-skills](https://github.com/full-stack-skills/stitch-skills) | 45 | `npx skills add full-stack-skills/stitch-skills` |
+| [pencil-skills](https://github.com/full-stack-skills/pencil-skills) | 28 | `npx skills add full-stack-skills/pencil-skills` |
+| [t2ui-skills](https://github.com/full-stack-skills/t2ui-skills) | 97 | `npx skills add full-stack-skills/t2ui-skills` |
 
-#### UI 组件库
-- **Vue 生态：** `element-plus`、`element-plus-vue3`、`ant-design-vue`、`bootstrap-vue3`、`vant-vue3`、`uview-vue2`、`uview-pro-vue3`、`layui-vue3`
-- **React 生态：** `ant-design-react`、`ant-design-mobile`、`ant-design-mini`
-- **其他：** `avue`、`avue-crud`、`avue-form`
+### 前端框架（67 个技能）
 
-#### 桌面应用框架
-- `electron`、`electron-egg`、`tauri`
+| 包 | 技能数 | 安装 |
+|---|--------|------|
+| [vue-skills](https://github.com/full-stack-skills/vue-skills) | 7 | `npx skills add full-stack-skills/vue-skills` |
+| [react-skills](https://github.com/full-stack-skills/react-skills) | 7 | `npx skills add full-stack-skills/react-skills` |
+| [angular-skills](https://github.com/full-stack-skills/angular-skills) | 1 | `npx skills add full-stack-skills/angular-skills` |
+| [svelte-skills](https://github.com/full-stack-skills/svelte-skills) | 16 | `npx skills add full-stack-skills/svelte-skills` |
+| [uniapp-skills](https://github.com/full-stack-skills/uniapp-skills) | 13 | `npx skills add full-stack-skills/uniapp-skills` |
+| [swift-skills](https://github.com/full-stack-skills/swift-skills) | 7 | `npx skills add full-stack-skills/swift-skills` |
+| [agent-skills](https://github.com/full-stack-skills/agent-skills) | 16 | `npx skills add full-stack-skills/agent-skills` |
+| [pixijs-skills](https://github.com/pixijs/pixijs-skills) | 1 | `npx skills add pixijs/pixijs-skills` |
 
-#### 后端框架
-- **Java 生态：** `spring-boot`、`spring-cloud`、`spring-cloud-alibaba`、`spring-ai`、`spring-ai-alibaba`、`spring-security`、`spring-data-jpa`
-- **Node.js 生态：** `express`、`nestjs`、`koa`、`fastify`
-- **Python 生态：** `django`、`fastapi`、`flask`
-- **Go 生态：** `gin`、`gin-gonic`
+### 前端 UI 库（13 个技能）
 
-#### 移动端开发
-- **跨平台框架：** `uniapp-project-creator`、`uniapp-project`、`uniappx-project-creator`、`uniappx-project`、`react-native`、`react-native-project-creater`、`flutter`、`flutter-project-creater`
-- **原生开发：** `android-kotlin`、`ios-swift`
-- **游戏引擎：** `cocos2d-x`
-- **UniApp 生态：** `uniapp-uview`、`uniappx-uview-pro`、`uniapp-ucharts`、`uniapp-ad`、`uniapp-cloud`、`uniapp-mini-guide`、`uniapp-native-app`、`uniapp-native-plugin`、`uniapp-plugin`
-- **图表组件：** `lime-echart`、`ucharts`、`upgradeLink`
+| 包 | 技能数 | 安装 |
+|---|--------|------|
+| [vue-ui-skills](https://github.com/full-stack-skills/vue-ui-skills) | 4 | `npx skills add full-stack-skills/vue-ui-skills` |
+| [antd-skills](https://github.com/full-stack-skills/antd-skills) | 4 | `npx skills add full-stack-skills/antd-skills` |
+| [uview-skills](https://github.com/full-stack-skills/uview-skills) | 2 | `npx skills add full-stack-skills/uview-skills` |
+| [avue-skills](https://github.com/full-stack-skills/avue-skills) | 3 | `npx skills add full-stack-skills/avue-skills` |
 
----
+### 构建与工具（26 个技能）
 
-### 🛠️ development-skills-utils（开发工具技能集合）
+| 包 | 技能数 | 安装 |
+|---|--------|------|
+| [build-skills](https://github.com/full-stack-skills/build-skills) | 7 | `npx skills add full-stack-skills/build-skills` |
+| [nvm-skills](https://github.com/full-stack-skills/nvm-skills) | 15 | `npx skills add full-stack-skills/nvm-skills` |
+| [vscode-skills](https://github.com/full-stack-skills/vscode-skills) | 4 | `npx skills add full-stack-skills/vscode-skills` |
 
-**安装命令：** `/plugin install development-skills-utils@full-stack-skills`
+### 图表与 ASCII 艺术（15 个技能）
 
-**技能数量：** 13 个技能
+| 包 | 技能数 | 安装 |
+|---|--------|------|
+| [chart-skills](https://github.com/full-stack-skills/chart-skills) | 2 | `npx skills add full-stack-skills/chart-skills` |
+| [ascii-skills](https://github.com/full-stack-skills/ascii-skills) | 13 | `npx skills add full-stack-skills/ascii-skills` |
 
-**描述：** 开发工具技能集合，包含代码生成、测试编写、文档构建等基础工具；DDD 项目构建器、项目文档生成、MCP 构建器；Maven 组件检索等。帮助 AI 助手掌握开发工具链和工程化实践。
+### 后端框架（184 个技能）
 
-**技能列表：**
-- `code-generator` - 代码生成器
-- `test-writer` - 测试编写工具
-- `ddd4j-project-creator` - DDD4j 项目创建器（基于 ddd4j-boot，支持单体单模块、单体多模块、微服务架构）
-- `documentation-builder` - 文档构建工具
-- `full-stack-doc` - 全栈文档生成（14种文档模板，覆盖产品到运维全生命周期）
-- `mcp-builder` - MCP 构建器
-- `webapp-testing` - Web 应用测试
-- `frontend-design` - 前端设计工具
-- `web-artifacts-builder` - Web 工件构建器
-- `theme-factory` - 主题工厂
-- `nvm` - Node.js 版本管理
-- `agent-browser` - 浏览器自动化
-- `maven-search` - Maven 组件检索（从 Maven Central Repository 搜索和检索 Maven 依赖）
+| 包 | 技能数 | 安装 |
+|---|--------|------|
+| [spring-skills](https://github.com/full-stack-skills/spring-skills) | 7 | `npx skills add full-stack-skills/spring-skills` |
+| [nodejs-skills](https://github.com/full-stack-skills/nodejs-skills) | 4 | `npx skills add full-stack-skills/nodejs-skills` |
+| [python-skills](https://github.com/full-stack-skills/python-skills) | 19 | `npx skills add full-stack-skills/python-skills` |
+| [go-skills](https://github.com/full-stack-skills/go-skills) | 2 | `npx skills add full-stack-skills/go-skills` |
+| [java-skills](https://github.com/full-stack-skills/java-skills) | 39 | `npx skills add full-stack-skills/java-skills` |
+| [kotlin-skills](https://github.com/full-stack-skills/kotlin-skills) | 7 | `npx skills add full-stack-skills/kotlin-skills` |
+| [rust-skills](https://github.com/full-stack-skills/rust-skills) | 29 | `npx skills add full-stack-skills/rust-skills` |
+| [zig-skills](https://github.com/full-stack-skills/zig-skills) | 15 | `npx skills add full-stack-skills/zig-skills` |
+| [ddd4j-skills](https://github.com/full-stack-skills/ddd4j-skills) | 62 | `npx skills add full-stack-skills/ddd4j-skills` |
 
----
+### 跨平台与桌面（59 个技能）
 
-### 🎨 design-skills（设计技能集合）
+| 包 | 技能数 | 安装 |
+|---|--------|------|
+| [flutter-skills](https://github.com/full-stack-skills/flutter-skills) | 2 | `npx skills add full-stack-skills/flutter-skills` |
+| [electron-skills](https://github.com/full-stack-skills/electron-skills) | 3 | `npx skills add full-stack-skills/electron-skills` |
+| [tauri-skills](https://github.com/full-stack-skills/tauri-skills) | 52 | `npx skills add full-stack-skills/tauri-skills` |
+| [mobile-native-skills](https://github.com/full-stack-skills/mobile-native-skills) | 2 | `npx skills add full-stack-skills/mobile-native-skills` |
 
-**安装命令：** `/plugin install design-skills@full-stack-skills`
+### 3D 与游戏（19 个技能）
 
-**技能数量：** 16 个技能
+| 包 | 技能数 | 安装 |
+|---|--------|------|
+| [threejs-skills](https://github.com/full-stack-skills/threejs-skills) | 18 | `npx skills add full-stack-skills/threejs-skills` |
+| [cocos-skills](https://github.com/full-stack-skills/cocos-skills) | 1 | `npx skills add full-stack-skills/cocos-skills` |
 
-**描述：** 设计与创意技能集合，包含专业设计工具、AI 设计工具、创意工具等。帮助 AI 助手掌握 UI/UX 设计、原型设计、AI 绘图等设计技能。
+### 架构与设计模式（59 个技能）
 
-#### 专业设计工具
-- `figma`、`sketch`、`adobe-xd`、`axure`、`modao`、`framer`
+| 包 | 技能数 | 安装 |
+|---|--------|------|
+| [ddd-skills](https://github.com/full-stack-skills/ddd-skills) | 16 | `npx skills add full-stack-skills/ddd-skills` |
+| [design-skills](https://github.com/full-stack-skills/design-skills) | 18 | `npx skills add full-stack-skills/design-skills` |
+| [drawio-skills](https://github.com/full-stack-skills/drawio-skills) | 2 | `npx skills add full-stack-skills/drawio-skills` |
+| [document-skills](https://github.com/full-stack-skills/document-skills) | 11 | `npx skills add full-stack-skills/document-skills` |
+| [processon-skills](https://github.com/full-stack-skills/processon-skills) | 7 | `npx skills add full-stack-skills/processon-skills` |
+| [ocrmypdf-skills](https://github.com/full-stack-skills/ocrmypdf-skills) | 5 | `npx skills add full-stack-skills/ocrmypdf-skills` |
 
-#### AI 设计工具
-- `midjourney`、`dalle`、`stable-diffusion`、`runway-ml`、`galileo-ai`、`uizard`、`figma-ai`
+### 嵌入式与固件（20 个技能）
 
-#### 创意工具
-- `algorithmic-art`、`brand-guidelines`、`canvas-design`
+| 包 | 技能数 | 安装 |
+|---|--------|------|
+| [firmware-skills](https://github.com/full-stack-skills/firmware-skills) | 20 | `npx skills add full-stack-skills/firmware-skills` |
 
----
+### 数据库与存储（5 个技能）
 
-### 📄 document-skills（文档处理技能集合）
+| 包 | 技能数 | 安装 |
+|---|--------|------|
+| [database-skills](https://github.com/full-stack-skills/database-skills) | 5 | `npx skills add full-stack-skills/database-skills` |
 
-**安装命令：** `/plugin install document-skills@full-stack-skills`
+### DevOps 与容器（40 个技能）
 
-**技能数量：** 10 个技能
+| 包 | 技能数 | 安装 |
+|---|--------|------|
+| [devops-skills](https://github.com/full-stack-skills/devops-skills) | 10 | `npx skills add full-stack-skills/devops-skills` |
+| [docker-skills](https://github.com/full-stack-skills/docker-skills) | 16 | `npx skills add full-stack-skills/docker-skills` |
+| [bt-linux-panel-skills](https://github.com/full-stack-skills/bt-linux-panel-skills) | 6 | `npx skills add full-stack-skills/bt-linux-panel-skills` |
+| [1panel-skills](https://github.com/full-stack-skills/1panel-skills) | 8 | `npx skills add full-stack-skills/1panel-skills` |
 
-**描述：** 文档处理技能集合，包含办公文档的创建、编辑和处理；文档协作；API 文档生成；流程图和思维导图绘制；Mermaid 和 PlantUML 图表绘制等。帮助 AI 助手掌握文档处理、图表绘制、文档协作等办公自动化技能。
+### 测试（10 个技能）
 
-#### 办公文档处理
-- `docx` - Word 文档处理
-- `pptx` - PowerPoint 演示文稿处理
-- `pdf` - PDF 文档处理
-- `xlsx` - Excel 电子表格处理
+| 包 | 技能数 | 安装 |
+|---|--------|------|
+| [testing-skills](https://github.com/full-stack-skills/testing-skills) | 10 | `npx skills add full-stack-skills/testing-skills` |
 
-#### 文档协作与生成
-- `doc-coauthoring` - 文档协作（多人协作编辑）
-- `api-doc-generator` - API 文档生成器
+### 规范驱动开发（28 个技能）
 
-#### 图表绘制工具
-- `drawio-flowchart` - Draw.io 流程图绘制
-- `processon-mindmap` - ProcessOn 思维导图绘制
-- `mermaid` - Mermaid 图表绘制（支持 23 种图表类型）
-- `plantuml` - PlantUML 架构图绘制（支持 UML 和非 UML 图表）
+| 包 | 技能数 | 安装 |
+|---|--------|------|
+| [speckit-skills](https://github.com/full-stack-skills/speckit-skills) | 13 | `npx skills add full-stack-skills/speckit-skills` |
+| [openspec-skills](https://github.com/full-stack-skills/openspec-skills) | 15 | `npx skills add full-stack-skills/openspec-skills` |
 
----
+### 代码质量与治理（73 个技能）
 
-### 🏗️ architecture-skills（架构技能集合）
+| 包 | 技能数 | 安装 |
+|---|--------|------|
+| [codeguard-skills](https://github.com/full-stack-skills/codeguard-skills) | 68 | `npx skills add full-stack-skills/codeguard-skills` |
+| [codereview-skills](https://github.com/full-stack-skills/codereview-skills) | 5 | `npx skills add full-stack-skills/codereview-skills` |
 
-**安装命令：** `/plugin install architecture-skills@full-stack-skills`
-
-**技能数量：** 7 个技能
-
-**描述：** 架构技能集合，包含领域驱动设计（DDD）、各种架构模式、架构图绘制工具等。帮助 AI 助手掌握企业级架构设计、领域建模、架构图绘制等架构设计技能。
-
-#### 架构模式
-- `ddd` - 领域驱动设计
-- `ddd-cola` - COLA 架构
-- `ddd-microservices` - DDD 微服务架构
-- `ddd-event-driven` - DDD 事件驱动架构
-- `ddd-hexagonal-architecture` - DDD 六边形架构
-- `ddd-clean-architecture` - DDD 整洁架构
-
-#### 架构图工具
-- `drawio-architecture` - Draw.io 架构图绘制
-
----
-
-### 🧪 testing-skills（测试技能集合）
-
-**安装命令：** `/plugin install testing-skills@full-stack-skills`
-
-**技能数量：** 9 个技能
-
-**描述：** 测试技能集合，包含单元测试框架、E2E 测试工具、移动端测试工具等。帮助 AI 助手掌握单元测试、集成测试、端到端测试、移动端测试等测试技能，提升代码质量和测试覆盖率。
-
-#### 单元测试框架
-- `jest`、`vitest`、`pytest`、`junit`
-
-#### E2E 测试工具
-- `cypress`、`playwright`、`selenium`
-
-#### 移动端测试工具
-- `appium`、`detox`
+CodeReview 的五个增强技能不包含 [Alibaba OCR 官方两个技能](https://github.com/alibaba/open-code-review/tree/main/skills)；它们由上游维护，可另行安装，或通过 CodeReview 插件的固定版本快照使用。
 
 ---
 
-### 🚀 devops-skills（运维技能集合）
+## 架构
 
-**安装命令：** `/plugin install devops-skills@full-stack-skills`
+### 技能工作原理
 
-**技能数量：** 9 个技能
+每个技能遵循 [Agent Skills 规范](https://agentskills.io)：
 
-**描述：** 运维技能集合，包含 CI/CD 工具、容器化和容器编排工具、基础设施即代码（IaC）工具等。帮助 AI 助手掌握 DevOps 实践、自动化部署、容器化、基础设施管理等运维技能。
+```
+<package>/
+├── skills/
+│   ├── <skill-name>/
+│   │   ├── SKILL.md          # 必需 — AI 智能体按需加载
+│   │   ├── agents/openai.yaml # Codex 展示配置 / Codex UI metadata
+│   │   ├── examples/         # 可选 — 使用示例
+│   │   ├── references/       # 可选 — 详细参考文档
+│   │   └── scripts/          # 可选 — 可执行脚本
+│   └── ...
+├── .claude-plugin/           # 插件元数据
+└── README.md
+```
 
-#### CI/CD 工具
-- `jenkins`、`gitlab-ci`、`github-actions`
+### 按需加载
 
-#### 容器化与编排
-- `docker`、`docker-compose`、`kubernetes`
+技能使用**渐进式披露**：
+1. **启动时**：仅加载技能名称和描述（最小上下文）
+2. **按需**：当智能体识别到相关任务时加载完整的 `SKILL.md`
+3. **深入**：仅在明确需要时读取参考文件
 
-#### 基础设施即代码（IaC）
-- `terraform`、`ansible`、`cloudformation`
+这保持上下文占用最小化，同时在需要时提供深度专业知识。
 
----
+### 包组织
 
-### 💾 database-skills（数据库技能集合）
+| 分类 | 包数 | 技能总数 |
+|------|------|----------|
+| AI 设计工具 — MCP | 3 | 170 |
+| 前端框架 | 7 | 67 |
+| 前端 UI 库 | 4 | 13 |
+| 构建与工具 | 3 | 26 |
+| 图表与 ASCII 艺术 | 2 | 15 |
+| 后端框架 | 9 | 184 |
+| 跨平台与桌面 | 4 | 59 |
+| 3D 与游戏 | 2 | 19 |
+| 架构与设计模式 | 6 | 59 |
+| 嵌入式与固件 | 1 | 20 |
+| 数据库与存储 | 1 | 5 |
+| DevOps 与容器 | 4 | 40 |
+| 测试 | 1 | 10 |
+| 规范驱动开发 | 2 | 28 |
+| 代码质量与治理 | 2 | 73 |
+| **总计** | **51** | **788** |
 
-**安装命令：** `/plugin install database-skills@full-stack-skills`
-
-**技能数量：** 8 个技能
-
-**描述：** 数据库技能集合，包含关系型数据库、NoSQL 数据库、搜索引擎、数据库管理工具等。帮助 AI 助手掌握数据库设计、SQL 优化、数据存储、数据检索等数据库技能。
-
-#### 关系型数据库
-- `mysql`、`postgresql`、`oracle`
-
-#### NoSQL 数据库与搜索引擎
-- `mongodb`、`redis`、`elasticsearch`
-
-#### 数据库管理工具
-- `navicat`、`dbeaver`
-
----
-
-### ☁️ cloud-skills（云平台技能集合）
-
-**安装命令：** `/plugin install cloud-skills@full-stack-skills`
-
-**技能数量：** 16 个技能
-
-**描述：** 云平台技能集合，包含 AWS、Azure、阿里云、腾讯云、华为云等主流云平台的核心服务。帮助 AI 助手掌握云计算、云服务使用、云架构设计等云平台技能，支持多云部署和云原生应用开发。
-
-#### AWS
-- `cloud-aws-ec2`、`cloud-aws-s3`、`cloud-aws-rds`、`cloud-aws-lambda`
-
-#### Azure
-- `cloud-azure-vm`、`cloud-azure-storage`、`cloud-azure-sql`
-
-#### 阿里云
-- `cloud-aliyun-ecs`、`cloud-aliyun-oss`、`cloud-aliyun-rds`
-
-#### 腾讯云
-- `cloud-tencent-cvm`、`cloud-tencent-cos`、`cloud-tencent-cdb`
-
-#### 华为云
-- `cloud-huawei-ecs`、`cloud-huawei-obs`、`cloud-huawei-rds`
+> 💡 `boss-skills` 是混入的个人草稿（仅散落脚本，无 `skills/` 子目录），未计入正式技能包。
 
 ---
 
-### 👥 social-skills（社交技能集合）
+## Claude Code 用户
 
-**安装命令：** `/plugin install social-skills@full-stack-skills`
+安装单个技能包：
 
-**技能数量：** 2 个技能
+```bash
+npx skills add full-stack-skills/tauri-skills    # 52 个 Tauri 技能
+npx skills add full-stack-skills/spring-skills   # 7 个 Spring Boot 技能
+npx skills add full-stack-skills/threejs-skills  # 18 个 Three.js 技能
+```
 
-**描述：** 社交与协作技能集合，包含内部沟通、Slack GIF 创建器等。帮助 AI 助手掌握团队协作、内部沟通、社交工具使用等协作技能。
+或手动复制技能到项目：
 
-**技能列表：**
-- `internal-comms` - 内部沟通（状态报告、领导更新、公司通讯、FAQ 等内部文档编写）
-- `slack-gif-creator` - Slack GIF 创建器（为 Slack 消息创建 GIF 动图）
-
----
-
-### 📚 teaching-skills（教学技能集合）
-
-**安装命令：** `/plugin install teaching-skills@full-stack-skills`
-
-**技能数量：** 3 个技能
-
-**描述：** 教学与教育相关技能集合，包含课程设计、学习评估、教学资源生成等。帮助 AI 助手掌握教学资源设计、课程规划、学习评估等教育技能。
-
-**技能列表：**
-- `course-designer` - 课程设计（课程大纲、学习目标、教学计划、评估方案）
-- `learning-assessor` - 学习评估（测验题目、评估标准、评分 rubric、学习分析）
-- `teaching-resource-generator` - 教学资源生成（课件、练习题、教学案例、学习指南）
+```bash
+git clone https://github.com/full-stack-skills/<skill-name>.git
+mkdir -p .claude/skills
+cp -r <skill-name>/skills/* .claude/skills/
+```
 
 ---
 
-### 🔧 utility-skills（工具技能集合）
+## 贡献指南
 
-**安装命令：** `/plugin install utility-skills@full-stack-skills`
+欢迎贡献！每个技能包是 [full-stack-skills](https://github.com/full-stack-skills) 组织下的独立仓库。
 
-**技能数量：** 1 个技能
+1. Fork 相关包仓库
+2. 按照 [Agent Skills 规范](https://agentskills.io) 添加你的技能
+3. 提交 PR
 
-**描述：** 工具与实用技能集合，包含技能创建器，指导如何创建有效的 Agent Skills，扩展 Claude 的能力。帮助 AI 助手和开发者掌握技能设计、技能结构、最佳实践等技能创建技能，支持自定义技能开发。
+详见 [AGENTS.md](AGENTS.md) 创建技能的详细指南。
 
-**技能列表：**
-- `skill-creator` - 技能创建器（指导如何创建有效的 Agent Skills）
+---
 
-## 🛠️ 技术栈
+## 许可证
 
-### 核心规范
-- **Agent Skills 规范**：严格遵循 [Agent Skills 规范](https://agentskills.io/)，确保技能质量和兼容性
-- **Markdown 格式**：所有技能文档采用 Markdown 格式，便于阅读和维护
-- **YAML Frontmatter**：使用 YAML Frontmatter 定义技能元数据
+本项目采用 **Apache License 2.0** 授权 — 完整授权文本见 [LICENSE](LICENSE)。
 
-### 技能结构
-- **SKILL.md**：技能主文档，包含描述、使用说明、示例等
-- **examples/**：示例文件目录，包含各种使用场景的示例
-- **templates/**：模板文件目录，包含可复用的模板
-- **scripts/**：脚本文件目录，包含自动化脚本
-- **api/**：API 参考文档目录
-- **reference/**：参考文档目录
-
-### 跨平台支持
-- **Claude Code**：原生支持，通过插件市场安装
-- **Claude.ai**：支持上传自定义技能
-- **Claude API**：通过 API 使用技能
-- **其他平台**：提供适配器工具，支持 Cursor、Trae、Qoder、CodeBuddy、Windsurf 等
-
-## 📦 版本信息
-
-| 项目 | 当前版本          |
-|---|---------------|
-| full-stack-skills | 0.0.1 (Alpha) |
-| 技能总数 | 171           |
-| 插件类别 | 12            |
-| Agent Skills 规范 | 最新版本          |
-
-## 🔗 相关链接
-
-### 官方资源
-- **Agent Skills 规范**：[https://agentskills.io/](https://agentskills.io/)
-- **Claude Skills 文档**：[https://support.claude.com/en/articles/12512176-what-are-skills](https://support.claude.com/en/articles/12512176-what-are-skills)
-- **使用技能指南**：[https://support.claude.com/en/articles/12512180-using-skills-in-claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
-- **创建自定义技能**：[https://support.claude.com/en/articles/12512198-creating-custom-skills](https://support.claude.com/en/articles/12512198-creating-custom-skills)
-- **Skills API 快速开始**：[https://docs.claude.com/en/api/skills-guide#creating-a-skill](https://docs.claude.com/en/api/skills-guide#creating-a-skill)
-
-### 项目资源
-- **跨平台使用指南**：[PLATFORM_GUIDE.md](PLATFORM_GUIDE.md)
-- **平台适配器工具**：[adapters/README.md](adapters/README.md)
-- **角色定义**：[ROLE_DEFINITIONS.md](ROLE_DEFINITIONS.md)
-- **智能体提示词**：[AGENTS_PROMPT.md](AGENTS_PROMPT.md)
-
-### 联系我们
-- **GitHub Issues**：提交问题或建议
-- **问题反馈**：通过 GitHub Issues 反馈
-
-## 🤝 贡献指南
-
-欢迎您为 Full-Stack-Skills 做出贡献！请遵循以下步骤：
-
-1. **Fork 本仓库**
-2. **创建特性分支** (`git checkout -b feature/AmazingFeature`)
-3. **提交更改** (`git commit -m 'Add some AmazingFeature'`)
-4. **推送到分支** (`git push origin feature/AmazingFeature`)
-5. **提交 Pull Request**
-
-### 贡献类型
-- **新增技能**：添加新的技能到相应类别
-- **改进现有技能**：完善技能文档、示例或模板
-- **修复问题**：修复技能中的错误或问题
-- **文档改进**：改进项目文档或使用指南
-
-### 技能创建规范
-- 严格遵循 [Agent Skills 规范](https://agentskills.io/)
-- 参考现有技能的结构和格式
-- 包含完整的官方文档链接
-- 提供清晰的使用示例
-
-## 📄 许可证
-
-本项目采用 [Apache License 2.0](LICENSE) 许可证。
-
-**注意**：本仓库中的许多技能是开源的（Apache 2.0）。我们还在 [`skills/docx`](skills/docx)、[`skills/pdf`](skills/pdf)、[`skills/pptx`](skills/pptx) 和 [`skills/xlsx`](skills/xlsx) 子目录中包含了用于支撑 [Claude 文档能力](https://www.anthropic.com/news/create-files) 的文档创建与编辑技能。这些技能是"可查看源码"的（source-available），但并非开源；我们希望将其作为更复杂技能的参考示例，因为它们已在生产级 AI 应用中实际使用。
-
-## 🙏 致谢
-
-感谢以下开源项目和社区：
-
-- [Anthropic](https://www.anthropic.com/) - Claude AI 和 Agent Skills 规范
-- [Agent Skills](https://agentskills.io/) - Agent Skills 规范制定
-- [Spring Boot](https://spring.io/projects/spring-boot) - Java 应用开发框架
-- [Vue.js](https://vuejs.org/) - 渐进式 JavaScript 框架
-- [React](https://react.dev/) - 用于构建用户界面的 JavaScript 库
-- 以及所有贡献者和技能维护者
+- 第三方组件的归属声明（BSD 2-Clause / GPL v3.0 / MIT-CMU / SIL OFL 等）见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+- **包级来源与再分发条款**（含少数技能级许可例外）见 [PROVENANCE.md](PROVENANCE.md)。
+- **宿主兼容性说明**（Claude Code / Codex / CodeBuddy / WorkBuddy 等）见 [PLATFORM_GUIDE.md](PLATFORM_GUIDE.md)。
 
 ---
 
@@ -642,6 +346,6 @@ python convert_all.py ../skills ../adapters-output
 
 **如果这个项目对你有帮助，请给我们一个 ⭐️**
 
-Made with ❤️ by partme-ai Team
+Made with ❤️ by PartMe.AI Team
 
 </div>
